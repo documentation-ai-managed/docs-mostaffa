@@ -1,0 +1,124 @@
+---
+title: Changelog
+description: Stay updated with the latest releases, new features, and improvements in Mostaffa.
+---
+
+## Recent Updates
+
+<Callout kind="info">
+  Check this changelog regularly to see what's new in Mostaffa. You receive notifications for major releases via your dashboard at `https://dashboard.example.com`.
+</Callout>
+
+Mostaffa evolves quickly with frequent updates focused on enhancing your documentation experience. You find detailed release notes below, organized by version.
+
+<Update label="2024-10-15" description="v1.2.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Added support for custom brand colors, like `#3B82F6` for your projects
+- Introduced `<Video>` and `<Iframe>` components for richer embeds in docs
+- New search indexing for faster navigation across documentation spaces
+
+## Improvements
+
+- Enhanced MDX parsing to handle nested code blocks more reliably
+- Optimized rendering performance for pages with multiple `<Columns>` and `<Tabs>`
+
+## Bug Fixes
+
+- Fixed escaping issues with `{` and `}` in prose text
+- Resolved heading hierarchy warnings in validation
+
+</Update>
+
+<Update label="2024-09-20" description="v1.1.0" tags={["feature", "bugfix"]}>
+
+## New Features
+
+- `<Update>` component for streamlined changelog management
+- Integrated Lucide icons with auto-completion in the editor
+- Bulk import for migrating from other doc platforms
+
+## Bug Fixes
+
+- Corrected `<ParamField>` rendering for `body` parameters
+- Fixed `<Steps>` icon alignment on mobile devices
+- Patched validation errors from unescaped `<` characters
+
+</Update>
+
+<Update label="2024-08-10" description="v1.0.0" tags={["feature", "breaking"]}>
+
+## New Features
+
+- Core MDX documentation engine with 15+ components
+- YAML frontmatter support for SEO-optimized pages
+- Real-time preview and validation during editing
+
+## Breaking Changes
+
+- Updated attribute syntax to require double quotes everywhere
+- Mermaid diagrams now strictly use code block format only
+
+## Initial Setup
+
+- First project onboarding wizard
+- Default templates for introduction and quickstart pages
+
+</Update>
+
+## How to Upgrade
+
+Follow these steps to ensure you run the latest version of Mostaffa.
+
+<Steps>
+  <Step title="Check Current Version" icon="package">
+    Run this command in your project root:
+    
+````bash
+npm list mostaffa
+````
+  </Step>
+  <Step title="Update Package" icon="download">
+    <Tabs>
+      <Tab title="npm" icon="package">
+````bash
+npm install mostaffa@latest
+````
+      </Tab>
+      <Tab title="yarn" icon="package">
+````bash
+yarn add mostaffa@latest
+````
+      </Tab>
+    </Tabs>
+  </Step>
+  <Step title="Rebuild Docs" icon="rocket">
+    Clear cache and rebuild:
+    
+````bash
+npm run build
+````
+  </Step>
+  <Step title="Verify Changes" icon="check-circle">
+    Review the changelog above and test key pages like `/introduction`.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  After upgrading, validate your MDX files for parsing errors using the built-in linter.
+</Callout>
+
+## Quick Links
+
+<Columns cols={3}>
+  <Card title="Introduction" icon="book-open" href="/introduction">
+    Get started with Mostaffa basics.
+  </Card>
+  <Card title="Quickstart" icon="zap" href="/quickstart">
+    Set up your first doc site.
+  </Card>
+  <Card title="Components" icon="code" href="/components">
+    Full reference for all MDX components.
+  </Card>
+</Columns>

@@ -1,0 +1,119 @@
+---
+title: Core Features of Mostaffa
+description: Dive into Mostaffa's main capabilities for organizing, collaborating on, and maintaining project documentation.
+---
+
+## Overview
+
+Mostaffa empowers you to create structured, collaborative documentation spaces for your projects. You organize content into hierarchies, control access with permissions, track changes via version history, and discover information quickly through powerful search. These core features ensure your docs stay maintainable and accessible.
+
+<Columns cols={2}>
+  <Card title="Structured Organization" icon="layout" href="#document-structuring">
+    Build nested document trees for intuitive navigation.
+  </Card>
+  <Card title="Team Collaboration" icon="users" href="#collaboration">
+    Invite contributors and manage granular permissions.
+  </Card>
+  <Card title="Version Control" icon="git-branch" href="#version-history">
+    Track every change with full history and rollbacks.
+  </Card>
+  <Card title="Smart Search" icon="search" href="#search">
+    Find content instantly across your entire space.
+  </Card>
+</Columns>
+
+## Document Structuring and Hierarchy
+
+You structure your documentation using nested pages and folders, creating a clear hierarchy that mirrors your project's architecture. Start with a root workspace, then add sections, subsections, and pages.
+
+```mermaid
+graph TD
+    A[Workspace] --> B[API Reference]
+    A --> C[User Guides]
+    B --> D[Endpoints]
+    B --> E[Authentication]
+    C --> F[Quickstart]
+    C --> G[Troubleshooting]
+```
+
+Use drag-and-drop to reorder pages or nest them dynamically. This keeps navigation intuitive for readers.
+
+<Callout kind="tip">
+  Prefix page titles with numbers like `1. Introduction` for automatic sorting.
+</Callout>
+
+## Collaboration and Permissions
+
+Invite team members and assign roles to control who edits, views, or publishes content. Mostaffa supports fine-grained permissions at workspace, folder, or page levels.
+
+<Tabs>
+  <Tab title="Admin" icon="shield">
+    Full access: edit, delete, manage users, publish.
+  </Tab>
+  <Tab title="Editor" icon="edit-3">
+    Edit content, add pages, but cannot delete or manage users.
+  </Tab>
+  <Tab title="Viewer" icon="eye">
+    Read-only access to published docs.
+  </Tab>
+</Tabs>
+
+| Role     | Edit Pages | Manage Users | Publish Changes | Delete Content |
+|----------|------------|--------------|-----------------|---------------|
+| Admin    | ✅        | ✅           | ✅              | ✅             |
+| Editor   | ✅        | ❌           | ✅              | ❌             |
+| Viewer   | ❌        | ❌           | ❌              | ❌             |
+
+<Callout kind="alert">
+  Always review permissions before inviting external collaborators.
+</Callout>
+
+## Version History Tracking
+
+Every edit creates a version snapshot. You review changes, compare diffs, and restore previous versions easily.
+
+<Steps>
+  <Step title="View History" icon="clock">
+    Open any page and click the history icon in the toolbar.
+  </Step>
+  <Step title="Compare Changes" icon="git-compare">
+    Select two versions to see side-by-side diffs.
+  </Step>
+  <Step title="Restore Version" icon="refresh-cw">
+    Click restore to revert the page to that snapshot.
+  </Step>
+</Steps>
+
+```javascript
+// Example: Fetch version history via API
+const versions = await fetch('https://api.example.com/docs/{pageId}/versions', {
+  headers: { Authorization: `Bearer ${YOUR_API_KEY}` }
+});
+```
+
+## Search and Content Discovery
+
+Mostaffa's full-text search indexes all content, including titles, body text, and metadata. You search with keywords, filters, or advanced queries.
+
+<Expandable title="Advanced Search Syntax" default-open="false">
+  Use operators like `title:quickstart` or `tag:api AND status:draft`.
+</Expandable>
+
+<CodeGroup tabs="JavaScript,Python">
+  ```javascript
+  // Client-side search integration
+  const results = await mostaffa.search('authentication', {
+    filters: { workspace: 'my-project' }
+  });
+  console.log(results);
+  ```
+  ```python
+  # Python SDK example
+  from mostaffa import Client
+  client = Client(api_key='YOUR_API_KEY')
+  results = client.search('authentication', filters={'workspace': 'my-project'})
+  print(results)
+  ```
+</CodeGroup>
+
+These features work together to make Mostaffa your central hub for project docs. Start by creating a workspace and inviting your team.

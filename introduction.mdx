@@ -1,0 +1,104 @@
+---
+title: Introduction to Mostaffa
+description: Mostaffa is your default documentation space designed to help you organize and manage all your project documentation efficiently. Learn about its key features, benefits, and how it simplifies documentation workflows.
+---
+
+## What is Mostaffa?
+
+Mostaffa provides a centralized space for your project documentation. You create, organize, and collaborate on docs without scattered files or complex tools. It supports Markdown, MDX, and integrates with your workflow for seamless updates.
+
+<Callout kind="info">
+  Mostaffa handles everything from API references to user guides in one place.
+</Callout>
+
+## Key Features
+
+Mostaffa offers powerful tools to streamline your documentation process.
+
+<Columns cols={3}>
+  <Card title="MDX Support" icon="code">
+    Write rich docs with components like `<Callout>`, `<Steps>`, and `<Tabs>`.
+  </Card>
+  <Card title="Version Control" icon="git-branch">
+    Track changes with Git integration and changelog management.
+  </Card>
+  <Card title="Search & Navigation" icon="search">
+    Full-text search and sidebar navigation for quick access.
+  </Card>
+</Columns>
+
+## Benefits for Project Teams
+
+You gain efficiency with collaborative editing, real-time previews, and custom themes using your brand color `#3B82F6`.
+
+<Tabs>
+  <Tab title="Developers" icon="code">
+    Embed code examples and API docs directly.
+  </Tab>
+  <Tab title="Product Managers" icon="clipboard-list">
+    Organize roadmaps and release notes effortlessly.
+  </Tab>
+  <Tab title="Support Teams" icon="help-circle">
+    Build self-service FAQs and troubleshooting guides.
+  </Tab>
+</Tabs>
+
+## Quick Start
+
+Get up and running in minutes.
+
+<Steps>
+  <Step title="Create Account" icon="user-plus">
+    Sign up at `https://dashboard.example.com` with your email.
+  </Step>
+  <Step title="Set Up Space" icon="settings">
+    Create a new documentation space for your project.
+  </Step>
+  <Step title="Add First Doc">
+    ```bash
+    npm install mostaffa-cli
+    mostaffa init my-docs
+    ```
+    Upload your `introduction.mdx`.
+  </Step>
+  <Step title="Publish" icon="rocket">
+    Deploy live docs at `https://docs.example.com`.
+  </Step>
+</Steps>
+
+<CodeGroup tabs="CLI,NPM">
+```bash
+mostaffa init my-project
+```
+````javascript
+// package.json script
+{
+  "scripts": {
+    "docs:build": "mostaffa build"
+  }
+}
+````
+</CodeGroup>
+
+## Quick Navigation Guide
+
+Jump to key sections:
+
+<Columns cols={2}>
+  <Card title="Quickstart" icon="zap" href="/quickstart">
+    Set up your first project.
+  </Card>
+  <Card title="Authentication" icon="lock" href="/authentication">
+    Secure your docs.
+  </Card>
+  <Card title="Configuration" icon="settings" href="/configuration">
+    Customize settings.
+  </Card>
+  <Card title="Changelog" icon="git-commit" href="/changelog">
+    Release history.
+  </Card>
+</Columns>
+
+<Callout kind="tip">
+  Explore the sidebar for full navigation. Customize your theme with brand color `#3B82F6`.
+</Callout>

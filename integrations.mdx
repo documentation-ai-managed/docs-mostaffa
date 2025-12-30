@@ -1,0 +1,134 @@
+---
+title: Integrations with Mostaffa
+description: Extend Mostaffa's functionality by connecting it with external tools, APIs, and services for a seamless workflow.
+---
+
+## Overview
+
+Mostaffa integrates seamlessly with popular third-party tools, custom APIs, and webhooks. You configure these connections through the dashboard at `https://dashboard.mostaffa.com/integrations`. This guide covers popular integrations, custom API usage, webhook setup, and data export/import options.
+
+<Callout kind="info">
+  Enable integrations in your project settings first. Visit `https://dashboard.mostaffa.com/settings` and toggle the required connections.
+</Callout>
+
+## Popular Integrations
+
+Connect Mostaffa to everyday tools for enhanced workflows.
+
+<Columns cols={3}>
+  <Card title="Slack" icon="message-circle" href="https://slack.com" target="_blank">
+    Receive real-time notifications for project updates and alerts.
+  </Card>
+  <Card title="GitHub" icon="github" href="https://github.com" target="_blank">
+    Sync repositories, automate PR reviews, and track issues.
+  </Card>
+  <Card title="Zapier" icon="zap" href="https://zapier.com" target="_blank">
+    Build no-code automations with 5000+ apps.
+  </Card>
+</Columns>
+
+## Custom API Integrations
+
+Build custom integrations using Mostaffa's REST API at `https://api.mostaffa.com/v1`. Authenticate requests with your API key from the dashboard.
+
+<ParamField path="projectId" param-type="string" required="true">
+  Your project identifier.
+</ParamField>
+
+<ParamField header="Authorization" param-type="string" required="true">
+  Bearer `{YOUR_API_KEY}`.
+</ParamField>
+
+<CodeGroup tabs="JavaScript,Python">
+  ````javascript
+  const response = await fetch('https://api.mostaffa.com/v1/integrations/custom', {
+    method: 'POST',
+    headers: {
+      'Authorization': 'Bearer YOUR_API_KEY',
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      service: 'custom-tool',
+      endpoint: 'https://your-service.com/webhook'
+    })
+  });
+  const data = await response.json();
+  console.log(data);
+  ````
+  ````python
+  import requests
+
+  headers = {
+      'Authorization': 'Bearer YOUR_API_KEY',
+      'Content-Type': 'application/json',
+  }
+  data = {
+      'service': 'custom-tool',
+      'endpoint': 'https://your-service.com/webhook'
+  }
+  response = requests.post('https://api.mostaffa.com/v1/integrations/custom', headers=headers, json=data)
+  print(response.json())
+  ````
+</CodeGroup>
+
+## Webhook Configuration
+
+Set up webhooks to receive events from Mostaffa, such as project updates or task completions.
+
+<Steps>
+  <Step title="Create Webhook" icon="plus">
+    Navigate to `https://dashboard.mostaffa.com/integrations/webhooks/new`.
+  </Step>
+  <Step title="Configure Endpoint" icon="link">
+    Enter your endpoint URL, e.g., `https://your-webhook-url.com/mostaffa`.
+  </Step>
+  <Step title="Select Events" icon="bell">
+    Choose events like `project.updated` or `task.completed`.
+  </Step>
+  <Step title="Test and Save" icon="check-circle">
+    Send a test payload and save the webhook.
+  </Step>
+</Steps>
+
+<ResponseField name="event" field-type="string">
+  The triggered event type.
+</ResponseField>
+
+<ResponseField name="projectId" field-type="string">
+  Associated project ID.
+</ResponseField>
+
+## Export and Import Options
+
+Export your data in various formats or import from external sources.
+
+<Tabs>
+  <Tab title="Export JSON" icon="download">
+    Use the API to export full project data:
+    
+    ````bash
+    curl -H "Authorization: Bearer YOUR_API_KEY" \
+         https://api.mostaffa.com/v1/export/projects \
+         -o projects.json
+    ````
+  </Tab>
+  <Tab title="Import CSV" icon="upload">
+    Upload CSV files via dashboard or API:
+    
+    ````bash
+    curl -X POST -H "Authorization: Bearer YOUR_API_KEY" \
+         -F "file=@projects.csv" \
+         https://api.mostaffa.com/v1/import/projects
+    ````
+  </Tab>
+</Tabs>
+
+| Format | Supported Operations | Max Size |
+|--------|----------------------|----------|
+| JSON   | Export/Import       | 50MB     |
+| CSV    | Import only         | 10MB     |
+| YAML   | Export only         | 20MB     |
+
+<Callout kind="tip">
+  For large exports, use pagination with the `page` query parameter to avoid timeouts.
+</Callout>
